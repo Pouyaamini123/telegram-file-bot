@@ -1,0 +1,29 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+
+_admin_ids_raw = os.getenv("ADMIN_IDS", "")
+ADMIN_IDS = set(
+    int(x.strip()) for x in _admin_ids_raw.split(",") if x.strip().isdigit()
+)
+
+CARD_NUMBER = os.getenv("CARD_NUMBER", "5022291071961450")
+CARD_OWNER = os.getenv("CARD_OWNER", "")
+
+DAILY_FREE_MB = int(os.getenv("DAILY_FREE_MB", "50"))
+PRICE_PER_100MB = int(os.getenv("PRICE_PER_100MB", "1000"))
+
+# مقدار حجم هدیه (مگابایت) که به ازای هر دعوت موفق به دعوت‌کننده داده می‌شود
+REFERRAL_BONUS_MB = float(os.getenv("REFERRAL_BONUS_MB", "20"))
+
+# حداقل فاصله زمانی (ثانیه) بین دو درخواست هر کاربر، برای جلوگیری از اسپم
+MIN_REQUEST_INTERVAL_SEC = float(os.getenv("MIN_REQUEST_INTERVAL_SEC", "1.5"))
+
+DB_PATH = os.getenv("DB_PATH", "bot.db")
+
+# پوشه موقت برای فایل‌ها
+TMP_DIR = os.getenv("TMP_DIR", "tmp_files")
+os.makedirs(TMP_DIR, exist_ok=True)
