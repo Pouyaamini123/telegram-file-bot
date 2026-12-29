@@ -11,7 +11,11 @@ class RenameStates(StatesGroup):
 
 
 class CompressStates(StatesGroup):
-    waiting_file = State()
+    collecting_files = State()
+
+
+class UnzipStates(StatesGroup):
+    waiting_zip = State()
 
 
 class BuyStates(StatesGroup):
@@ -32,6 +36,34 @@ class ImageResizeStates(StatesGroup):
 class WatermarkStates(StatesGroup):
     waiting_image = State()
     waiting_text = State()
+    waiting_style = State()
+
+
+class ImageStickerStates(StatesGroup):
+    waiting_image = State()
+
+
+class ImageEditStates(StatesGroup):
+    waiting_image = State()
+    waiting_effect = State()
+
+
+class ImageDimStates(StatesGroup):
+    waiting_image = State()
+    waiting_dim = State()
+    waiting_custom_dim = State()
+
+
+class CollageStates(StatesGroup):
+    collecting_photos = State()
+
+
+class AudioToVoiceStates(StatesGroup):
+    waiting_media = State()
+
+
+class GiftRedeemStates(StatesGroup):
+    waiting_code = State()
 
 
 class VideoToAudioStates(StatesGroup):
@@ -39,6 +71,18 @@ class VideoToAudioStates(StatesGroup):
 
 
 class VideoCompressStates(StatesGroup):
+    waiting_video = State()
+
+
+class VideoMuteStates(StatesGroup):
+    waiting_video = State()
+
+
+class VideoNoteStates(StatesGroup):
+    waiting_video = State()
+
+
+class VideoToGifStates(StatesGroup):
     waiting_video = State()
 
 
@@ -50,3 +94,4 @@ class AdminStates(StatesGroup):
     waiting_channel = State()
     waiting_broadcast = State()
     waiting_ticket_reply = State()
+    waiting_gift_code = State()

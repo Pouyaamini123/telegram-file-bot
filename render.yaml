@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: telegram-file-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: CARD_NUMBER
+        sync: false
+      - key: CARD_OWNER
+        sync: false
+      - key: INITIAL_FREE_MB
+        value: "10"
+      - key: PRICE_PER_100MB
+        value: "5000"
+      - key: REFERRAL_BONUS_MB
+        value: "10"
+      - key: MIN_REQUEST_INTERVAL_SEC
+        value: "1.5"
