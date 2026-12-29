@@ -90,6 +90,9 @@ async def ensure_access(event: Message | CallbackQuery, bot: Bot) -> bool:
     """بررسی می‌کند کاربر بن نشده و عضو کانال‌های اجباری است. با Message و CallbackQuery کار می‌کند."""
     user_id = event.from_user.id
     user = await db.get_user(user_id)
+    if user is None:
+        await db.ensure_user(user_id, event.from_user.username, event.from_user.full_name)
+        user = await db.get_user(user_id)
     if user and user["is_banned"]:
         if isinstance(event, CallbackQuery):
             await event.answer("⛔️ شما توسط ادمین مسدود شده‌اید.", show_alert=True)
